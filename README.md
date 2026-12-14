@@ -38,6 +38,8 @@ Known gaps (help welcome):
 
 All open work: [issues](https://github.com/cryptuon/datamgmtnode/issues) and the [roadmap board](https://github.com/orgs/cryptuon/projects/1).
 
+**Token:** none. This project has no token, and none is planned. Its token features handle ERC-20s you bring or issue yourself; none of them is a DataMgmt Node token.
+
 ## Features
 
 - **EVM blockchain integration** — anchor compliance events (and, once [#8](https://github.com/cryptuon/datamgmtnode/issues/8) lands, settle token payments) on any EVM-compatible chain (Ethereum L1 or, recommended, an L2 like Base/Polygon/Arbitrum — see [`ROADMAP.md`](./ROADMAP.md)).
