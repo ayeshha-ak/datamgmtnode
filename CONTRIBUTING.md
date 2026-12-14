@@ -2,6 +2,25 @@
 
 Thanks for your interest in contributing. This project is part of an active development portfolio; APIs and behavior may change between releases. Issues and PRs are welcome.
 
+## Pick an issue
+
+- All open work is on the public roadmap board: https://github.com/orgs/cryptuon/projects/1
+- Labels: [`good first issue`](https://github.com/cryptuon/datamgmtnode/labels/good%20first%20issue) marks small, self-contained items; [`help wanted`](https://github.com/cryptuon/datamgmtnode/labels/help%20wanted) marks work the maintainers would welcome; [`agent-ready`](https://github.com/cryptuon/datamgmtnode/labels/agent-ready) marks issues that name the files involved and have "Done when" criteria, suitable for a coding agent.
+- Comment on an issue to claim it before you start, keep each PR to one issue, and link it with `Fixes #N`.
+- [`AGENTS.md`](./AGENTS.md) lists the exact build and test commands (the same ones CI runs) and the project layout.
+- Org-wide guide: https://github.com/cryptuon/.github/blob/main/CONTRIBUTING.md
+- Questions are welcome in [Discussions](https://github.com/cryptuon/datamgmtnode/discussions).
+
+## Development setup
+
+```sh
+sudo apt-get install libleveldb-dev    # macOS: brew install leveldb
+poetry install --with dev
+poetry run pytest tests/ -v
+```
+
+Tests must run without network access, a live chain or real keys.
+
 ## Reporting issues
 
 When opening an issue, please include:
@@ -55,13 +74,15 @@ Smaller, well-described PRs are merged faster than large multi-purpose ones.
 - Help others learn and improve.
 - Don't tolerate harassment.
 
+The full code of conduct is at https://github.com/cryptuon/.github/blob/main/CODE_OF_CONDUCT.md.
+
 ## Questions
 
-Open an issue tagged `question` if you're unsure about:
+Ask in [Discussions (Q&A)](https://github.com/cryptuon/datamgmtnode/discussions) if you're unsure about:
 
 - Whether a contribution is in scope
 - How to set up the development environment
 - Architecture or design decisions
 - Whether a feature is planned
 
-Reaching the maintainer privately: **contact@cryptuon.com**.
+Reaching the maintainer privately: **contact@cryptuon.com**. Security reports go through [`SECURITY.md`](./SECURITY.md), never public issues.
