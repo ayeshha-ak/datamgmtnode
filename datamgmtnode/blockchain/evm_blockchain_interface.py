@@ -37,8 +37,15 @@ class EVMBlockchainInterface(BlockchainInterface):
             transaction['gasPrice'] = self.w3.eth.gas_price
 
         signed_txn = self.w3.eth.account.sign_transaction(transaction, self.private_key)
-        tx_hash = self.w3.eth.send_raw_transaction(signed_txn.raw_transaction)
-        return tx_hash.hex()
+        # eth-account < 0.13 (pulled in by web3 6.x) exposes `rawTransaction`;
+        # eth-account >= 0.13 (web3 7.x) renamed it to `raw_transaction`.
+        raw_tx = getattr(signed_txn, 'raw_transaction', None)
+        if raw_tx is None:
+            raw_tx = signed_txn.rawTransaction
+        tx_hash = self.w3.eth.send_raw_transaction(raw_tx)
+        # Web3.to_hex always returns a 0x-prefixed string, independent of the
+        # installed hexbytes version.
+        return Web3.to_hex(tx_hash)
 
     def wait_for_receipt(self, tx_hash):
         """Wait for a transaction receipt."""
