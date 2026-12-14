@@ -160,7 +160,7 @@ Add new features via plugins in the `plugins/` directory. Each plugin is a Pytho
 - Store `PRIVATE_KEY` and `KEY_MASTER_PASSWORD` in a secrets manager or HSM — never commit them. See [`ROADMAP.md`](./ROADMAP.md#cheapest-path-to-production) for key-management guidance.
 - Serve all API endpoints over HTTPS in production. Set `API_KEY` for the external API, and do not expose the dashboard API (port 8082) until it has authentication ([#5](https://github.com/cryptuon/datamgmtnode/issues/5)).
 - Set `KEY_MASTER_PASSWORD`; without it, keys fall back to a built-in default password ([#10](https://github.com/cryptuon/datamgmtnode/issues/10)).
-- Rotate encryption keys periodically (the `KeyManager` supports versioned rotation).
+- `KeyManager` stores versioned keys, but rotation is not wired into the node yet ([#25](https://github.com/cryptuon/datamgmtnode/issues/25)); do not rotate keys on a node holding data you need.
 - Keep dependencies patched; run a security audit before handling real regulated data.
 
 ## Roadmap & Production Path
@@ -170,6 +170,15 @@ DataMgmt Node is **Alpha**. Before it touches regulated or asset-backing data in
 ## Contributing
 
 Contributions are welcome. Start with [`CONTRIBUTING.md`](./CONTRIBUTING.md) and [`AGENTS.md`](./AGENTS.md) (commands, layout, conventions). Issues labelled [`good first issue`](https://github.com/cryptuon/datamgmtnode/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) and [`agent-ready`](https://github.com/cryptuon/datamgmtnode/issues?q=is%3Aissue+is%3Aopen+label%3Aagent-ready) are scoped with file pointers; questions go to [Discussions](https://github.com/cryptuon/datamgmtnode/discussions). Report vulnerabilities privately (see [`SECURITY.md`](./SECURITY.md)).
+
+## Contributors
+
+Thanks to everyone who has contributed. Pick an issue labelled [`good first issue`](https://github.com/cryptuon/datamgmtnode/issues?q=is%3Aopen+label%3A%22good+first+issue%22)
+or browse the [roadmap board](https://github.com/orgs/cryptuon/projects/1) to join them.
+
+[![Contributors](https://contrib.rocks/image?repo=cryptuon/datamgmtnode)](https://github.com/cryptuon/datamgmtnode/graphs/contributors)
+
+See the [org-wide contributors wall](https://github.com/cryptuon/.github/blob/main/CONTRIBUTORS.md).
 
 ## License
 
