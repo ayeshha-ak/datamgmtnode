@@ -1,3 +1,4 @@
+import hmac
 import logging
 import aiohttp.web
 from api.validation import (
@@ -83,9 +84,7 @@ class ExternalAPI:
 
         validated = validate_share_data_request(data)
 
-        # Access control: verify the sender is authorized
-        # For now, check if the node signature authorizes this operation
-        # In production, this should verify API keys or JWT tokens
+        # Access control: require the configured API key (fails closed)
         api_key = request.headers.get('X-API-Key')
         if not self._verify_api_access(api_key):
             logger.warning(f"Unauthorized share_data attempt")
@@ -202,26 +201,13 @@ class ExternalAPI:
 
     def _verify_api_access(self, api_key: str) -> bool:
         """
-        Verify API access key.
+        Verify the X-API-Key header against the configured API key.
 
-        In production, this should:
-        - Validate against stored API keys
-        - Check rate limits
-        - Log access attempts
+        Fails closed: if no API key is configured (API_KEY env var / NodeConfig.api_key)
+        or the request carries no key, access is denied. The node_id is public and is
+        not accepted as a credential.
         """
-        # For development: allow if API key matches node_id or is set in config
-        if not api_key:
-            # Allow unauthenticated access in development mode
-            # TODO: Make this configurable
-            return True
-
-        # Simple validation: check against node_id
-        if api_key == self.node.config.node_id:
-            return True
-
-        # Check against configured API key
         configured_key = getattr(self.node.config, 'api_key', None)
-        if configured_key and api_key == configured_key:
-            return True
-
-        return False
+        if not configured_key or not api_key:
+            return False
+        return hmac.compare_digest(str(api_key).encode(), str(configured_key).encode())

@@ -33,7 +33,7 @@ class NodeConfig:
 
     def __init__(self, blockchain_type, blockchain_url, private_key, native_token_address,
                  db_path, sqlite_db_path, p2p_port, plugin_dir, node_id, node_signature,
-                 initial_peers, data_dir=None):
+                 initial_peers, data_dir=None, api_key=None):
         self.blockchain_type = blockchain_type
         self.blockchain_url = blockchain_url
         self.private_key = private_key
@@ -46,6 +46,9 @@ class NodeConfig:
         self.node_signature = node_signature
         self.initial_peers = initial_peers
         self.data_dir = data_dir or './data'
+        # Shared secret for the external API (X-API-Key header). If unset, the
+        # external API rejects all data requests.
+        self.api_key = api_key or None
 
     def validate(self):
         """Validate configuration and raise ConfigurationError if invalid."""

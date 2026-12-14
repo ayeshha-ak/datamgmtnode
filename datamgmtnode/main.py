@@ -36,7 +36,8 @@ def load_config():
         node_id=os.getenv('NODE_ID', 'node1'),
         node_signature=os.getenv('NODE_SIGNATURE', ''),
         initial_peers=initial_peers,
-        data_dir=os.getenv('DATA_DIR', './data')
+        data_dir=os.getenv('DATA_DIR', './data'),
+        api_key=os.getenv('API_KEY') or None
     )
 
 
