@@ -2,7 +2,12 @@
 
 ## Reporting a vulnerability
 
-If you believe you've found a security vulnerability, please report it privately to **contact@cryptuon.com** rather than opening a public issue. Expect an initial acknowledgement within 48 hours.
+Please do **not** open a public issue, discussion or pull request for a vulnerability.
+
+1. **Preferred:** use GitHub private vulnerability reporting. Go to the repository's [Security tab](https://github.com/cryptuon/datamgmtnode/security) and choose **Report a vulnerability**.
+2. **Fallback:** email **contact@cryptuon.com** if you cannot use GitHub.
+
+We aim to acknowledge reports within 48 hours.
 
 When reporting, please include:
 
@@ -20,6 +25,10 @@ We'll work with you to understand the issue, assess severity, and prepare a fix.
 - Don't use the vulnerability beyond what's needed to demonstrate it
 
 Once a fix is shipped, we're happy to credit the reporter in release notes unless they prefer to remain anonymous.
+
+## Known limitations
+
+DataMgmt Node is Alpha software. Some security gaps are already public and tracked as issues, for example the unauthenticated dashboard API ([#5](https://github.com/cryptuon/datamgmtnode/issues/5)) and the default master-password fallback ([#10](https://github.com/cryptuon/datamgmtnode/issues/10)). Do not run it against real regulated data or with a funded mainnet key.
 
 ## Scope
 
