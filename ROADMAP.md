@@ -10,12 +10,13 @@ We are honest about stage: the platform is **Alpha**. This roadmap is the path f
 
 ## Milestones
 
-### M1 — Verifiable core (largely in place)
+### M1 — Verifiable core (partly in place)
 - Kademlia DHT P2P data layer with peer discovery, health monitoring, and re-bootstrap ✅
-- Fernet end-to-end encryption with PBKDF2-protected, versioned keys ✅
-- On-chain compliance event recording (SHA-256 hash anchored on EVM) ✅
-- Token + payment layer for metering data transactions ✅
-- Test suite (74 tests) ✅
+- Fernet encryption of DHT payloads with PBKDF2-protected, versioned keys ✅ (recipient decryption: [#7](https://github.com/cryptuon/datamgmtnode/issues/7))
+- On-chain compliance event recording (SHA-256 hash anchored on EVM) ✅ (verification lookups: [#6](https://github.com/cryptuon/datamgmtnode/issues/6))
+- Working share authorization model ([#4](https://github.com/cryptuon/datamgmtnode/issues/4)) 🚧
+- Token + payment layer for metering data transactions 🚧 ([#8](https://github.com/cryptuon/datamgmtnode/issues/8), [#9](https://github.com/cryptuon/datamgmtnode/issues/9))
+- pytest suite run in CI on every push ✅
 
 ### M2 — Provenance you can trust
 - Structured, queryable compliance/audit index (move beyond linear block scanning in `compliance_manager`)
@@ -44,7 +45,9 @@ You do **not** need Ethereum L1 to run DataMgmt Node in production, and you shou
 
 Because the code is already EVM-generic (just point `BLOCKCHAIN_URL` at a different RPC), migrating is a config change, not a rewrite.
 
-| Chain | Typical cost per compliance-event tx | Why it fits | Tradeoff |
+Costs below are rough order-of-magnitude estimates that move with gas prices; they are not measured by this project.
+
+| Chain | Rough cost per compliance-event tx | Why it fits | Tradeoff |
 |-------|--------------------------------------|-------------|----------|
 | **Base** | fractions of a cent | Low fees, strong tooling, backed by a major exchange; good default for enterprise pilots | Sequencer is currently centralized |
 | **Polygon PoS** | ~a cent or less | Mature, huge ecosystem, easy RPC availability | Its own validator-set trust assumptions |
@@ -77,9 +80,9 @@ The dominant cost is engineering the compliance and audit posture — not chain 
 
 _The section below is the historical build/fix log for the reference implementation. It is retained for accuracy and is not part of the forward roadmap above._
 
-## Status: All Phases Complete
+## Status: historical build phases complete
 
-All critical fixes, bug fixes, testing, P2P implementation, and configuration work has been completed.
+The phases below were completed during the initial build. Open bugs and gaps found since then are tracked in [GitHub issues](https://github.com/cryptuon/datamgmtnode/issues).
 
 ---
 
