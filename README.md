@@ -1,95 +1,203 @@
-# DataMgmt Node
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.svg">
+    <img src=".github/assets/banner-light.svg" alt="DataMgmt Node: enterprise data sharing over a Kademlia DHT with audit hashes anchored on EVM chains" width="100%">
+  </picture>
+</p>
 
-[![CI](https://github.com/cryptuon/datamgmtnode/actions/workflows/ci.yml/badge.svg)](https://github.com/cryptuon/datamgmtnode/actions/workflows/ci.yml)
-[![License](https://img.shields.io/github/license/cryptuon/datamgmtnode)](LICENSE)
+<p align="center">
+  <a href="https://github.com/cryptuon/datamgmtnode/actions/workflows/ci.yml"><img src="https://github.com/cryptuon/datamgmtnode/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
+  <img src="https://img.shields.io/badge/status-alpha-orange" alt="Status: alpha">
+  <img src="https://img.shields.io/badge/token-none-lightgrey" alt="Token: none">
+  <a href="https://github.com/cryptuon/datamgmtnode/issues?q=is%3Aopen+label%3A%22good+first+issue%22"><img src="https://img.shields.io/github/issues/cryptuon/datamgmtnode/good%20first%20issue?label=good%20first%20issues" alt="Good first issues"></a>
+  <a href="https://github.com/cryptuon/datamgmtnode/discussions"><img src="https://img.shields.io/github/discussions/cryptuon/datamgmtnode" alt="Discussions"></a>
+  <img src="https://img.shields.io/badge/python-3.11%20%7C%203.12-3776AB" alt="Python 3.11 | 3.12">
+</p>
 
-**[🌐 Site](https://datamgmtnode.cryptuon.com/) · [📚 Docs](https://docs.cryptuon.com/datamgmtnode/) · [🗺️ Roadmap](./ROADMAP.md) · [🔬 Cryptuon Research](https://github.com/cryptuon)**
+<p align="center">
+  <a href="https://docs.cryptuon.com/datamgmtnode/">Docs</a> ·
+  <a href="https://datamgmtnode.cryptuon.com/">Website</a> ·
+  <a href="https://github.com/orgs/cryptuon/projects/1">Roadmap board</a> ·
+  <a href="https://github.com/cryptuon/datamgmtnode/discussions">Discussions</a> ·
+  <a href="CONTRIBUTING.md">Contributing</a> ·
+  <a href="https://github.com/cryptuon/talent">Talent hub</a>
+</p>
 
-Enterprise data-sharing node in Python: encrypted payloads over a Kademlia DHT, audit hashes anchored on EVM chains.
+## What and why
 
-DataMgmt Node combines an **EVM-compatible blockchain**, a **Kademlia DHT peer-to-peer network**, and **Fernet encryption** into a reference architecture for auditable data sharing. Each data share is hashed and written to the chain as a transaction memo, so the record of that share is tamper-evident. That is the kind of provenance tokenized real-world assets (RWA) and regulated data need. The project is Alpha: see [Current status](#current-status-december-2026) for what works today and what does not yet.
+DataMgmt Node is a Python node for sharing data between organisations: payloads are Fernet-encrypted before they go
+into a **Kademlia DHT**, and a SHA-256 hash of each share is written to an **EVM chain** as a transaction memo, so the
+record of the share is tamper-evident. It is a reference architecture for teams that need provenance for regulated
+data or for the documents behind tokenized real-world assets (RWA), without trusting one party's editable audit log.
+It is **alpha**: the building blocks work and are tested, but the full share-and-verify flow does not run end to end yet.
 
-Python · EVM · MIT-licensed.
+## Status (December 2026)
 
-## Why this matters in 2026
-
-The 2026 enterprise-blockchain conversation has moved past "put a database on a chain." The pressure now is **verifiable provenance**: proving *where data came from, who touched it, and that it hasn't been altered* — without handing everything to a single centralized platform.
-
-- **RWA tokenization needs a paper trail.** A tokenized bond, invoice, carbon credit, or property title is only as trustworthy as the off-chain data backing it. DataMgmt Node is designed to let the documents, valuations, and attestations behind a token be shared under encryption while their integrity is anchored on-chain, so a token's underlying data has a tamper-evident lineage. RWA-specific integrations are planned (see [`ROADMAP.md`](./ROADMAP.md)), not built.
-- **Regulated data sharing is a compliance problem, not just a storage problem.** Healthcare, financial-services, and supply-chain data must be shared across organizational boundaries *and* leave an audit trail that survives disputes and examinations. Recording a SHA-256 hash of each compliance event on-chain turns "trust our logs" into "verify the hash."
-- **Centralized audit logs can be edited by their owner.** The party that controls the log controls the truth. Anchoring event hashes to an EVM chain removes that single point of trust — logs become append-only and independently verifiable.
-- **Decentralized ≠ ungoverned.** DataMgmt Node pairs a P2P data layer with encryption-at-rest, key rotation, and on-chain compliance recording, so decentralization and governance coexist.
-
-The system is Alpha-stage (see [`ROADMAP.md`](./ROADMAP.md) for the production path). Today it is a reference architecture for provenance-first data sharing. Several pieces still need work before the full share-and-verify flow runs end to end; they are listed below and tracked as issues.
-
-## Current status (December 2026)
-
-Works today, with unit tests run in CI:
+**Works today** (unit tests run in CI on Python 3.11 and 3.12):
 
 - Kademlia DHT networking with peer persistence, health checks, peer exchange and re-bootstrap.
 - Fernet encryption of payloads before they enter the DHT, with PBKDF2-protected, versioned keys on disk.
 - Writing compliance-event hashes to an EVM chain as transaction memos.
-- Internal, external and dashboard HTTP APIs with input validation and rate limiting, plus a Terminal UI.
+- Internal, external and dashboard HTTP APIs with input validation and rate limiting, a Vue dashboard and a Terminal UI.
 
-Known gaps (help welcome):
+**Known gaps** (help welcome):
 
 - `share_data` rejects requests on a fresh node because the authorization model is unfinished ([#4](https://github.com/cryptuon/datamgmtnode/issues/4)).
-- Payloads are encrypted with the sending node's own key, so a recipient cannot decrypt them yet, and the local LevelDB copy is plaintext ([#7](https://github.com/cryptuon/datamgmtnode/issues/7)).
 - `verify_data` cannot confirm a share yet, and history lookups only scan the latest 1,000 blocks ([#6](https://github.com/cryptuon/datamgmtnode/issues/6)).
 - The dashboard API (port 8082) has no authentication; keep it off public networks ([#5](https://github.com/cryptuon/datamgmtnode/issues/5)).
-- The payment flow and custom-token issuance are incomplete ([#8](https://github.com/cryptuon/datamgmtnode/issues/8), [#9](https://github.com/cryptuon/datamgmtnode/issues/9)).
+- The payment flow and custom-token issuance are incomplete; `contracts/ERC20Token.json` has empty bytecode ([#8](https://github.com/cryptuon/datamgmtnode/issues/8), [#9](https://github.com/cryptuon/datamgmtnode/issues/9)).
+
+**Encryption limitations** (read before putting real data in it):
+
+- Payloads are encrypted with the **sending node's own key**, and there is no key exchange yet, so a recipient cannot decrypt what it receives ([#7](https://github.com/cryptuon/datamgmtnode/issues/7)).
+- The node's local LevelDB copy of shared data is stored **in plaintext**; only the DHT copy is encrypted ([#7](https://github.com/cryptuon/datamgmtnode/issues/7)).
+- Without `KEY_MASTER_PASSWORD`, keys on disk fall back to a hard-coded default password ([#10](https://github.com/cryptuon/datamgmtnode/issues/10)).
+- `KeyManager` stores versioned keys, but rotation is not wired into the node and the node encrypts with the current key directly; rotating today would orphan existing data ([#25](https://github.com/cryptuon/datamgmtnode/issues/25)).
+- The on-chain memo is a plain SHA-256 of the payload (no salt), and the same hash is the public DHT key. Anyone can fetch the ciphertext by hash, and anyone who can guess a low-entropy payload can confirm it against the chain.
+- Fernet is AES-128-CBC with HMAC-SHA256. There is no HSM or KMS integration; keys live on the node's disk.
 
 All open work: [issues](https://github.com/cryptuon/datamgmtnode/issues) and the [roadmap board](https://github.com/orgs/cryptuon/projects/1).
 
 **Token:** none. This project has no token, and none is planned. Its token features handle ERC-20s you bring or issue yourself; none of them is a DataMgmt Node token.
 
-## Features
+## How it works
 
-- **EVM blockchain integration** — anchor compliance events (and, once [#8](https://github.com/cryptuon/datamgmtnode/issues/8) lands, settle token payments) on any EVM-compatible chain (Ethereum L1 or, recommended, an L2 like Base/Polygon/Arbitrum — see [`ROADMAP.md`](./ROADMAP.md)).
-- **Kademlia DHT P2P network** — decentralized key-value storage with automatic peer discovery, peer-exchange, health monitoring, and re-bootstrap. No central data server.
-- **Encryption in the DHT** — data is encrypted with Fernet (AES-128-CBC + HMAC) before it enters the DHT. Today the key is the sending node's own key; recipient decryption is in progress ([#7](https://github.com/cryptuon/datamgmtnode/issues/7)). Encryption keys are themselves encrypted at rest with a master password via PBKDF2-HMAC-SHA256 (480,000 iterations) and support **versioned rotation**.
-- **On-chain audit trail** — each data share is SHA-256 hashed and written on-chain as a transaction memo. `get_compliance_history` lists recent events; `verify_data` lookups are being fixed ([#6](https://github.com/cryptuon/datamgmtnode/issues/6)).
-- **Token & payment layer** (in progress) — balance queries and transfers for the native token and registered ERC-20s; per-share payments and custom token issuance are not finished ([#8](https://github.com/cryptuon/datamgmtnode/issues/8), [#9](https://github.com/cryptuon/datamgmtnode/issues/9)).
-- **Persistent local storage** — LevelDB (via `plyvel`) for node data, SQLite for structured records.
-- **Plugin system** — extend node behavior without forking core.
-- **Multiple interfaces** — internal API, external API, a web dashboard API, and a built-in Terminal UI (`--tui`).
-
-## Prerequisites
-
-- Python 3.11+
-- [Poetry](https://python-poetry.org/) (recommended) or pip
-- An EVM RPC endpoint (Infura, Alchemy, or your own node — an L2 endpoint is recommended, see the roadmap)
-
-## Installation
-
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/cryptuon/datamgmtnode.git
-   cd datamgmtnode
-   ```
-
-2. Install dependencies with Poetry:
-   ```bash
-   poetry install
-   ```
-
-   > On some platforms `plyvel` (LevelDB) requires the LevelDB system library. On Debian/Ubuntu: `apt-get install libleveldb-dev`. On macOS: `brew install leveldb`.
-
-## Configuration
-
-Configuration is loaded from environment variables. Copy the template and edit it:
-
-```bash
-cp .env.example .env
+```mermaid
+sequenceDiagram
+    autonumber
+    participant C as Client (X-API-Key)
+    participant API as api/external_api.py
+    participant N as services/node.py
+    participant A as services/authorisation.py
+    participant K as services/key_manager.py
+    participant L as services/data_manager.py (LevelDB)
+    participant D as network/p2p_network.py (Kademlia DHT)
+    participant CM as services/compliance_manager.py
+    participant E as blockchain/evm_blockchain_interface.py
+    C->>API: POST /share_data
+    API->>N: share_data(data, recipient)
+    N->>A: authorize_transfer (unfinished, issue 4)
+    N->>L: store plaintext copy (issue 7)
+    N->>D: send_data(hash, data)
+    D->>K: encrypt with node's own Fernet key
+    D-->>D: DHT set(hash, ciphertext)
+    N->>CM: record_compliance_event(data_share)
+    CM->>E: tx memo data_share:sha256 to zero address
+    E-->>N: compliance tx hash
+    N-->>C: tx hash
+    Note over C,E: verify_data scans the last 1,000 blocks and cannot confirm shares yet (issue 6)
+    Note over N,K: Recipient decryption via key exchange is planned (issue 7)
 ```
 
-Key settings in `.env`:
+The dashboard API (`api/dashboard_api.py`, REST and WebSocket), the Vue dashboard in `web/` and the Textual UI in
+`datamgmtnode/tui/` read node state through the same `Node` object. Plugins are loaded from `plugins/` by
+`services/plugin_manager.py`. Payments go through `services/payment_processor.py` and `services/token_manager.py`
+(in progress, [#8](https://github.com/cryptuon/datamgmtnode/issues/8)).
+
+## Features
+
+| Feature | Status | Link |
+|---|---|---|
+| Kademlia DHT P2P network: peer persistence, health checks, peer exchange, re-bootstrap | ✅ works | [`network/p2p_network.py`](datamgmtnode/network/p2p_network.py) |
+| Fernet encryption of DHT payloads; keys PBKDF2-HMAC-SHA256 (480,000 iterations) encrypted at rest | ✅ works | [`services/key_manager.py`](datamgmtnode/services/key_manager.py) |
+| On-chain audit memo (`event_type:sha256`) on any EVM chain | ✅ works | [`services/compliance_manager.py`](datamgmtnode/services/compliance_manager.py) |
+| Internal, external (API key) and dashboard APIs with validation and rate limiting | ✅ works | [`datamgmtnode/api/`](datamgmtnode/api) |
+| Terminal UI (`--tui`) and Vue 3 web dashboard | ✅ works | [`datamgmtnode/tui/`](datamgmtnode/tui), [`web/`](web) |
+| LevelDB (via `plyvel`) and SQLite local storage | ✅ works | [`services/data_manager.py`](datamgmtnode/services/data_manager.py) |
+| Plugin system | ✅ works | [`services/plugin_manager.py`](datamgmtnode/services/plugin_manager.py) |
+| End-to-end `share_data` on a fresh node | 🚧 in progress | [#4](https://github.com/cryptuon/datamgmtnode/issues/4) |
+| `verify_data` confirmation of a share | 🚧 in progress | [#6](https://github.com/cryptuon/datamgmtnode/issues/6) |
+| Recipient decryption and encrypted local storage | 🚧 in progress | [#7](https://github.com/cryptuon/datamgmtnode/issues/7) |
+| Dashboard API authentication | 🚧 in progress | [#5](https://github.com/cryptuon/datamgmtnode/issues/5) |
+| Key rotation wired into the node | 🚧 in progress | [#25](https://github.com/cryptuon/datamgmtnode/issues/25) |
+| Per-share token payments and custom ERC-20 issuance | 🚧 in progress | [#8](https://github.com/cryptuon/datamgmtnode/issues/8), [#9](https://github.com/cryptuon/datamgmtnode/issues/9) |
+| L2 anchoring guidance, RWA integrations | 📋 planned | [`ROADMAP.md`](ROADMAP.md) |
+
+## Quick start
+
+Prerequisites: Python 3.11 or 3.12, [Poetry](https://python-poetry.org/), the LevelDB system library (for `plyvel`),
+and Node 22 if you want to build the web dashboard. For a local chain, [anvil](https://book.getfoundry.sh/anvil/) works;
+never point it at a funded mainnet wallet.
 
 ```bash
-# Security — protects encryption keys at rest
+git clone https://github.com/cryptuon/datamgmtnode.git
+cd datamgmtnode
+
+sudo apt-get install libleveldb-dev           # macOS: brew install leveldb
+poetry install --with dev --without docs
+poetry run pytest tests/ -v                   # what CI runs
+
+cd web && npm install && npm run build && cd ..   # optional: Vue dashboard (CI job "dashboard")
+```
+
+Run a node:
+
+```bash
+cp .env.example .env      # set KEY_MASTER_PASSWORD, API_KEY and a local RPC in BLOCKCHAIN_URL
+poetry run python datamgmtnode/main.py          # server mode
+poetry run python datamgmtnode/main.py --tui    # Terminal UI
+```
+
+On startup the node exposes the internal API on `http://localhost:8080`, the external API on `http://0.0.0.0:8081`,
+the dashboard API on `http://localhost:8082` (disable with `--no-dashboard`) and the P2P port `8000` (configurable).
+
+## Project layout
+
+```text
+datamgmtnode/        node package (run main.py as a script)
+  main.py            entry point, .env loading, --tui / --no-dashboard
+  services/          node, key_manager, compliance_manager, authorisation, data_manager,
+                     token_manager, payment_processor, plugin_manager
+  blockchain/        BlockchainInterface ABC and the web3.py EVM implementation
+  network/           Kademlia DHT server, peer health and peer exchange
+  api/               aiohttp internal / external / dashboard APIs, validation, rate limiting
+  dashboard/         event bus feeding the dashboard API
+  tui/               Textual terminal UI
+web/                 Vue 3 dashboard (scripts/build_dashboard.py copies the build in)
+contracts/           contract artifacts (ERC20Token.json; bytecode missing, #9)
+plugins/             drop-in plugin modules (empty by default)
+tests/               pytest, one module per service, no network or real keys
+documentation/       MkDocs source for docs.cryptuon.com/datamgmtnode
+website/             Astro marketing site
+deploy/, Dockerfile  hosted-site deployment
+```
+
+## Contributing
+
+DataMgmt Node is small enough to learn in an afternoon, and most open issues are scoped with file pointers and
+"Done when" criteria.
+
+- Start with a [good first issue](https://github.com/cryptuon/datamgmtnode/issues?q=is%3Aopen+label%3A%22good+first+issue%22)
+  or an [`agent-ready`](https://github.com/cryptuon/datamgmtnode/issues?q=is%3Aopen+label%3Aagent-ready) issue.
+- See everything in flight on the [roadmap board](https://github.com/orgs/cryptuon/projects/1).
+- Ask questions and propose ideas in [Discussions](https://github.com/cryptuon/datamgmtnode/discussions).
+- Read [`AGENTS.md`](AGENTS.md) (commands, layout, conventions) and [`CONTRIBUTING.md`](CONTRIBUTING.md) (PR flow).
+- Looking for longer-term involvement? See the [talent hub](https://github.com/cryptuon/talent).
+- Report vulnerabilities privately (see [`SECURITY.md`](SECURITY.md)).
+
+Cryptuon Research is community-driven, with no company behind it; mainnet deployments and any token happen only by
+community consensus (see the [charter](https://github.com/cryptuon/.github/blob/main/CHARTER.md)).
+
+### Contributors
+
+Thanks to everyone who has contributed.
+
+[![Contributors](https://contrib.rocks/image?repo=cryptuon/datamgmtnode)](https://github.com/cryptuon/datamgmtnode/graphs/contributors)
+
+See the [org-wide contributors wall](https://github.com/cryptuon/.github/blob/main/CONTRIBUTORS.md).
+
+## Reference
+
+### Configuration
+
+Configuration is loaded from environment variables. Copy the template with `cp .env.example .env`. Key settings:
+
+```bash
+# Security: protects encryption keys at rest
 KEY_MASTER_PASSWORD=your-strong-master-password-here
 
-# Blockchain — an L2 RPC is recommended for production (see ROADMAP.md)
+# Blockchain: an L2 RPC is recommended for production (see ROADMAP.md)
 BLOCKCHAIN_TYPE=evm
 BLOCKCHAIN_URL=https://mainnet.infura.io/v3/YOUR-PROJECT-ID
 PRIVATE_KEY=your_private_key_here
@@ -114,87 +222,62 @@ API_KEY=
 
 See `.env.example` for the full list of options.
 
-## Usage
+### API endpoints
 
-Run the tests:
+Internal API (`localhost:8080`):
 
-```bash
-poetry run pytest tests/ -v
-```
+- `GET /balance/{address}`: token balance of an address
+- `POST /transfer`: transfer tokens
 
-Start the node (server mode):
+External API (`0.0.0.0:8081`; all data endpoints require the `X-API-Key` header to match `API_KEY`):
 
-```bash
-poetry run python datamgmtnode/main.py
-```
+- `POST /share_data`: encrypt and share data across the P2P network
+- `GET /verify_data/{data_hash}`: verify the integrity of shared data (see [#6](https://github.com/cryptuon/datamgmtnode/issues/6))
+- `GET /compliance_history`: recent on-chain compliance/audit events
 
-On startup the node exposes:
+Full reference: [API docs](https://docs.cryptuon.com/datamgmtnode/user-guide/api-reference/).
 
-- **Internal API:** `http://localhost:8080`
-- **External API:** `http://0.0.0.0:8081`
-- **Dashboard API:** `http://localhost:8082` (disable with `--no-dashboard`)
-- **P2P port:** `8000` (configurable)
+### Extending with plugins
 
-Launch the Terminal UI instead of server mode:
+Add a Python module to `plugins/` exposing a `<Name>Plugin` class; `services/plugin_manager.py` loads it at startup
+(directory configurable with `PLUGIN_DIR`).
 
-```bash
-poetry run python datamgmtnode/main.py --tui
-```
+### Security considerations
 
-## API Endpoints
-
-### Internal API
-
-- `GET /balance/{address}` — get the token balance of an address
-- `POST /transfer` — transfer tokens
-
-### External API
-
-All external data endpoints require the `X-API-Key` header to match `API_KEY`.
-
-- `POST /share_data` — encrypt and share data across the P2P network
-- `GET /verify_data/{data_hash}` — verify the integrity of shared data
-- `GET /compliance_history` — retrieve recent on-chain compliance/audit events
-
-## Extending Functionality
-
-Add new features via plugins in the `plugins/` directory. Each plugin is a Python module exposing a class that hooks into the node's plugin manager.
-
-## Security Considerations
-
-- Store `PRIVATE_KEY` and `KEY_MASTER_PASSWORD` in a secrets manager or HSM — never commit them. See [`ROADMAP.md`](./ROADMAP.md#cheapest-path-to-production) for key-management guidance.
+- Store `PRIVATE_KEY` and `KEY_MASTER_PASSWORD` in a secrets manager or HSM; never commit them. See [`ROADMAP.md`](ROADMAP.md#cheapest-path-to-production) for key-management guidance.
 - Serve all API endpoints over HTTPS in production. Set `API_KEY` for the external API, and do not expose the dashboard API (port 8082) until it has authentication ([#5](https://github.com/cryptuon/datamgmtnode/issues/5)).
 - Set `KEY_MASTER_PASSWORD`; without it, keys fall back to a built-in default password ([#10](https://github.com/cryptuon/datamgmtnode/issues/10)).
-- `KeyManager` stores versioned keys, but rotation is not wired into the node yet ([#25](https://github.com/cryptuon/datamgmtnode/issues/25)); do not rotate keys on a node holding data you need.
+- Do not rotate keys on a node holding data you need ([#25](https://github.com/cryptuon/datamgmtnode/issues/25)).
 - Keep dependencies patched; run a security audit before handling real regulated data.
 
-## Roadmap & Production Path
+### Why this matters in 2026
 
-DataMgmt Node is **Alpha**. Before it touches regulated or asset-backing data in production, read [`ROADMAP.md`](./ROADMAP.md) — it covers the vision, milestones, and a concrete **[cheapest path to production](./ROADMAP.md#cheapest-path-to-production)** (which EVM L2 to anchor on, key management, compliance controls, and DHT reliability).
+The enterprise-blockchain conversation has moved past "put a database on a chain" to **verifiable provenance**:
+proving where data came from, who touched it, and that it has not been altered, without handing everything to one
+centralized platform.
 
-## Contributing
+- **RWA tokenization needs a paper trail.** A tokenized bond, invoice, carbon credit or property title is only as trustworthy as the off-chain data behind it. DataMgmt Node is designed to share those documents under encryption while anchoring their integrity on-chain. RWA-specific integrations are planned (see [`ROADMAP.md`](ROADMAP.md)), not built.
+- **Regulated data sharing is a compliance problem, not just a storage problem.** Healthcare, financial-services and supply-chain data must cross organisational boundaries and leave an audit trail that survives disputes. Recording a SHA-256 hash of each compliance event on-chain turns "trust our logs" into "verify the hash".
+- **Centralized audit logs can be edited by their owner.** Anchoring event hashes to an EVM chain makes them append-only and independently verifiable.
 
-Contributions are welcome. Start with [`CONTRIBUTING.md`](./CONTRIBUTING.md) and [`AGENTS.md`](./AGENTS.md) (commands, layout, conventions). Issues labelled [`good first issue`](https://github.com/cryptuon/datamgmtnode/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) and [`agent-ready`](https://github.com/cryptuon/datamgmtnode/issues?q=is%3Aissue+is%3Aopen+label%3Aagent-ready) are scoped with file pointers; questions go to [Discussions](https://github.com/cryptuon/datamgmtnode/discussions). Report vulnerabilities privately (see [`SECURITY.md`](./SECURITY.md)).
+### Roadmap and production path
 
-## Contributors
-
-Thanks to everyone who has contributed. Pick an issue labelled [`good first issue`](https://github.com/cryptuon/datamgmtnode/issues?q=is%3Aopen+label%3A%22good+first+issue%22)
-or browse the [roadmap board](https://github.com/orgs/cryptuon/projects/1) to join them.
-
-[![Contributors](https://contrib.rocks/image?repo=cryptuon/datamgmtnode)](https://github.com/cryptuon/datamgmtnode/graphs/contributors)
-
-See the [org-wide contributors wall](https://github.com/cryptuon/.github/blob/main/CONTRIBUTORS.md).
+DataMgmt Node is **alpha**. Before it touches regulated or asset-backing data, read [`ROADMAP.md`](ROADMAP.md): it
+covers the vision, milestones and a concrete [cheapest path to production](ROADMAP.md#cheapest-path-to-production)
+(which EVM L2 to anchor on, key management, compliance controls and DHT reliability).
 
 ## License
 
-This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
+MIT; see [LICENSE](LICENSE).
 
 ---
 
-## Part of Cryptuon Research
-
-`datamgmtnode` is one of [20 open-source blockchain-infrastructure projects](https://www.cryptuon.com/projects) from **[Cryptuon Research](https://www.cryptuon.com)** — blockchain theory, shipped as protocols.
-
-**Related projects:** [SolanaVault](https://solanavault.cryptuon.com/) · [Switchboard](https://switchboard.cryptuon.com/) · [blockchain-compression](https://blockchain-compression.cryptuon.com/)
-
-Docs: [docs.cryptuon.com/datamgmtnode](https://docs.cryptuon.com/datamgmtnode/) · Contact: [contact@cryptuon.com](mailto:contact@cryptuon.com)
+<p align="center">
+  Part of <a href="https://www.cryptuon.com">Cryptuon Research</a>: one of
+  <a href="https://www.cryptuon.com/projects">20 open-source blockchain-infrastructure projects</a>.<br>
+  Related: <a href="https://solanavault.cryptuon.com/">SolanaVault</a> ·
+  <a href="https://switchboard.cryptuon.com/">Switchboard</a> ·
+  <a href="https://blockchain-compression.cryptuon.com/">blockchain-compression</a><br>
+  Docs: <a href="https://docs.cryptuon.com/datamgmtnode/">docs.cryptuon.com/datamgmtnode</a> ·
+  Contact: <a href="mailto:contact@cryptuon.com">contact@cryptuon.com</a> · MIT licensed
+</p>
